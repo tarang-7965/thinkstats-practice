@@ -54,3 +54,33 @@ def bias(pmf, name):
 
 ## Key Takeaway
 In Exercise 3.3, larger households are oversampled from a child's perspective—dropping the probability of `0` kids to `0` and shifting the peak from `0` to `2` kids.
+
+# Think Stats — Chapter 4: Cumulative Distribution Functions (CDFs)
+
+Practice notebook covering Chapter 4 of *Think Stats* (3rd edition) using `pandas`, `numpy`, and `empiricaldist`.
+
+## File
+- `chap04_practice.ipynb` — Worked examples and exercises from Chapter 4.
+
+## What's Covered
+- **Percentile Ranks & Percentiles:** Moving from raw data (e.g., extracting `results["MPH"].values` as a NumPy array) to computing the percentage of values at or below a given score.
+- **Building CDFs:** Creating `Cdf` objects to visualize distributions smoothly without the binning artifacts of histograms or the noise of PMFs.
+- **Evaluating CDFs & Inverse CDFs:**
+  - `cdf_speeds(x) * 100` — finds the percentile rank for a given value `x`.
+  - `cdf_speeds.inverse(p)` — finds the smallest value in the dataset where the cumulative probability is $\ge p$ (e.g., `cdf_speeds.inverse(0.5)` for the median).
+- **Comparing Distributions:** Using CDFs to compare groups cleanly on the same axes.
+
+## Quick Example
+```python
+speeds = results["MPH"].values
+cdf_speeds = Cdf.from_seq(speeds)
+
+# Percentile rank for a given speed
+cdf_speeds(my_speed) * 100
+
+# Median speed (50th percentile)
+cdf_speeds.inverse(0.5)
+```
+
+## Key Takeaway
+An empirical CDF is a step function, so calling `cdf.inverse(p)` doesn't interpolate a brand-new number—it returns the first actual data point whose cumulative probability reaches or exceeds `p`.
